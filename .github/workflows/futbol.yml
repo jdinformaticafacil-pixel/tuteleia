@@ -1,0 +1,29 @@
+name: Datos de fútbol
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["futbol/**", ".github/workflows/futbol.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: futbol
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        env:
+          FOOTBALL_KEY: ${{ secrets.FOOTBALL_KEY }}
+        run: python3 futbol/futbol.py
+      - name: Publicar en la rama datos
+        run: |
+          mkdir salida && cp futbol.json salida/ && cd salida
+          git init -q -b datos
+          git config user.name "TuTele IA"
+          git config user.email "tuteleia@users.noreply.github.com"
+          git add futbol.json && git commit -qm "Datos de fútbol"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" datos

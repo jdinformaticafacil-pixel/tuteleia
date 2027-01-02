@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<link rel="icon" href="../icono192.png?2"><title>Activar TuTele IA</title>
+<style>
+body{margin:0;background:#030b22;color:#f4f8ff;font:17px/1.55 system-ui,sans-serif}main{max-width:32rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+h1{font-size:1.8rem;margin:0 0 .4rem}h2{font-size:1.1rem;color:#7cc4ff;margin:2rem 0 .4rem}p{margin:.4rem 0}.dim{color:#a9bee3;font-size:.95rem}
+label{display:block;margin:1rem 0 .3rem;font-weight:600}input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:.85rem 1rem;border-radius:14px;border:2px solid #24509e;background:#04102e;color:#f4f8ff}
+input:focus,textarea:focus{outline:none;border-color:#7cc4ff}#code{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+button{display:block;width:100%;margin:2rem 0 0;padding:1rem;border:0;border-radius:999px;background:#3d9bff;color:#fff;font:inherit;font-weight:700;font-size:1.1rem}button:disabled{opacity:.5}
+#msg{margin:1.2rem 0 0;padding:1rem;border-radius:14px;border:2px solid #24509e;display:none}#msg.ok{border-color:#4fd18b}#msg.mal{border-color:#ff8c8c}
+#id{position:absolute;right:14px;top:14px;z-index:2;white-space:nowrap}#id svg{width:20px;height:20px;vertical-align:middle;margin-right:4px;fill:none;stroke:#7cc4ff;stroke-width:1.6}#id button{display:inline-block;width:auto;min-width:0;margin:0 0 0 6px;padding:7px 10px;font-size:14px;line-height:18px;font-weight:700;vertical-align:middle;color:#aabde8;background:#071746;border:2px solid #2b4a86;border-radius:10px;box-shadow:none;cursor:pointer}#id button.x{color:#fff;background:#1763ff;border-color:#8fe0ff}#id button:focus,#id button:hover{outline:none;border-color:#fff}#id button{box-sizing:border-box}main{position:relative;padding-top:4.5rem}</style></head><body><main><div id="id" role="group" aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><button type="button" data-l="es" lang="es" title="Español">ES</button><button type="button" data-l="en" lang="en" title="English">EN</button></div>
+<h1>Activar TuTele IA</h1><p class="dim">Pon aquí los datos de la lista y llegarán solos a la tele que enseña el código.</p>
+<label for="code">Código que sale en la tele</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
+<h2>Datos de la lista</h2>
+<label for="link">Enlace de la lista (M3U)</label><textarea id="link" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://servidor.com:8080/get.php?username=…&amp;password=…"></textarea>
+<p class="dim">Si no tienes el enlace, pon los tres datos:</p>
+<label for="server">Servidor</label><input id="server" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" placeholder="http://servidor.com:8080">
+<label for="user">Usuario</label><input id="user" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="pass">Contraseña</label><input id="pass" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button id="go" type="button">Enviar a la tele</button><div id="msg" role="status"></div>
+<p class="dim"><a id="prov" href="../proveedor/" style="color:#7cc4ff;display:inline-block;margin-top:1rem">Soy el proveedor: entrar</a></p>
+<h2>Privacidad</h2><p class="dim">Los datos se cifran en este aparato antes de salir y solo puede abrirlos la tele que tiene el código. Se borran al recogerlos o, como mucho, a las 48 horas.</p>
+<p class="dim">TuTele IA no incluye canales, películas ni series: hace falta una lista propia, contratada con un proveedor autorizado.</p>
+</main><script src="lib.js"></script><script>
+(function () {
+var EN={"Activar TuTele IA":"Activate TuTele IA","Pon aquí los datos de la lista y llegarán solos a la tele que enseña el código.":"Enter the playlist details here and they will reach the TV showing the code.","Código que sale en la tele":"Code shown on the TV","Datos de la lista":"Playlist details","Enlace de la lista (M3U)":"Playlist link (M3U)","Si no tienes el enlace, pon los tres datos:":"If you don't have the link, enter these three details:","Servidor":"Server","Usuario":"Username","Contraseña":"Password","Enviar a la tele":"Send to the TV","Privacidad":"Privacy","Soy el proveedor: entrar":"I am the provider: sign in","Los datos se cifran en este aparato antes de salir y solo puede abrirlos la tele que tiene el código. Se borran al recogerlos o, como mucho, a las 48 horas.":"The details are encrypted on this device before they are sent, and only the TV with the code can open them. They are deleted once collected or after 48 hours at most.","TuTele IA no incluye canales, películas ni series: hace falta una lista propia, contratada con un proveedor autorizado.":"TuTele IA doesn't include channels, movies or series: you need your own playlist from an authorised provider.","Revisa el código: son 16 letras y números, tal como salen en la tele.":"Check the code: it has 16 letters and numbers, just as shown on the TV.","Faltan datos: pega el enlace entero, o pon servidor, usuario y contraseña.":"Missing details: paste the full link, or enter server, username and password.","Enviando…":"Sending…","Enviado. Mira la tele: entrará sola en unos segundos.":"Sent. Look at the TV: it will continue by itself in a few seconds.","Ahora mismo hay demasiadas activaciones. Prueba más tarde.":"There are too many activations right now. Try again later.","No se ha podido enviar. Prueba otra vez dentro de un rato.":"It couldn't be sent. Try again in a while.","No hay conexión con el servicio. Revisa internet y prueba otra vez.":"Can't reach the service. Check your internet and try again."};
+var gl=/(?:^|; )idioma=(es|en)/.exec(document.cookie),L=gl?gl[1]:/^(es|ca|gl|eu)\b/i.test(navigator.language||navigator.userLanguage||'es')?'es':'en';
+function tra(el){var i,h=el.childNodes,x,t;if(el.placeholder){if(!el.esp)el.esp=el.placeholder;el.placeholder=L==='en'&&EN[el.esp]||el.esp;}
+for(i=0;i<h.length;i++){x=h[i];if(x.nodeType===1&&x.tagName!=='SCRIPT')tra(x);else if(x.nodeType===3){if(x.esp===undefined)x.esp=x.nodeValue;t=x.esp.trim();x.nodeValue=L==='en'&&EN[t]?x.esp.replace(t,function(){return EN[t];}):x.esp;}}}
+var bl=[].slice.call(document.getElementById('id').getElementsByTagName('button'));
+function idioma(){document.documentElement.lang=L;bl.forEach(function(b){var s=b.getAttribute('data-l')===L;b.className=s?'x':'';b.setAttribute('aria-pressed',s?'true':'false');});tra(document.body);}
+bl.forEach(function(b){b.onclick=function(){L=b.getAttribute('data-l');document.cookie='idioma='+L+';path=/;max-age=31536000;samesite=lax';idioma();};});
+idioma();
+  var $ = function (i) { return document.getElementById(i); }, h = decodeURIComponent((location.hash || '').slice(1));
+  function norm(c) { return c.toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function pretty(c) { return (norm(c).match(/.{1,4}/g) || []).join('-'); }
+  try { var g = JSON.parse(localStorage.getItem('tt_pend') || 'null'); if (g && g.server) { $('server').value = g.server; $('user').value = g.user; $('pass').value = g.pass; } } catch (e) { } // la lista que se puso en la web, para no teclearla otra vez
+  if (/\.github\.io$/.test(location.hostname)) $('prov').href = 'https://tuteleia.com/tv/proveedor/';
+  if (h) { $('prov').href += '#' + norm(h); }
+  if (h) { $('code').value = pretty(h); history.replaceState(null, '', location.pathname); }
+  function say(t, c) { var m = $('msg'); m.textContent = t; tra(m); m.className = c || ''; m.style.display = 'block'; }
+  function data() {
+    var m = /(https?:\/\/[^\/\s?]+)\S*?[?&]username=([^&\s]+)&password=([^&\s]+)/i.exec($('link').value); if (m) try { return { server: m[1], user: decodeURIComponent(m[2]), pass: decodeURIComponent(m[3]) }; } catch (e) { }
+    var s = $('server').value.replace(/\s+/g, ''); if (s && !/^https?:\/\//i.test(s)) s = 'http://' + s; var o = /^(https?:\/\/[^\/?#]+)/i.exec(s);
+    return { server: o ? o[1] : '', user: $('user').value.trim(), pass: $('pass').value.trim() };
+  }
+  $('go').onclick = function () {
+    var c = norm($('code').value), d = data();
+    if (!/^[A-HJKMNP-Z2-9]{16}$/.test(c)) { say('Revisa el código: son 16 letras y números, tal como salen en la tele.', 'mal'); return; }
+    if (!d.server || !d.user || !d.pass) { say('Faltan datos: pega el enlace entero, o pon servidor, usuario y contraseña.', 'mal'); return; }
+    var b = $('go'); b.disabled = true; say('Enviando…');
+    setTimeout(function () {
+      var caja = Caja.close(Caja.keys(c), JSON.stringify(d));
+      (/\.github\.io$/.test(location.hostname) ? fetch('https://raw.githubusercontent.com/jdinformaticafacil-pixel/tuteleia/main/buzon.txt', { cache: 'no-store' }).then(function (r) { return r.text(); }) : Promise.resolve('../caja')).then(function (u) {
+        u = u.trim(); if (u !== '../caja' && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) throw 0;
+        return fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'poner', id: c.slice(0, 6), caja: caja }) });
+      }).then(function (r) { return r.text(); }).then(function (t) {
+        t = t.trim(); b.disabled = false; if (t === 'OK') { say('Enviado. Mira la tele: entrará sola en unos segundos.', 'ok'); $('link').value = $('pass').value = ''; } else say(t === 'LLENO' ? 'Ahora mismo hay demasiadas activaciones. Prueba más tarde.' : 'No se ha podido enviar. Prueba otra vez dentro de un rato.', 'mal');
+      }).catch(function () { b.disabled = false; say('No hay conexión con el servicio. Revisa internet y prueba otra vez.', 'mal'); });
+    }, 30);
+  };
+})();
+</script></body></html>
